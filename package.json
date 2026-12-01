@@ -1,0 +1,14 @@
+{
+  "name": "dream-trip-blender-backend",
+  "version": "1.0.0",
+  "description": "Single-file Express backend for Dream Trip Blender — scores destinations and builds blended itineraries for two travelers.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
