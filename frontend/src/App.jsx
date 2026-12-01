@@ -17,8 +17,9 @@ import TiltCard from "./components/TiltCard.jsx";
 
 const Globe3DView = lazy(() => import("./components/Globe3DView.jsx"));
 
-const API_URL = "http://localhost:5000/api/blend";
-const SWAP_URL = "http://localhost:5000/api/swap-activity";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = `${BASE_URL}/api/blend`;
+const SWAP_URL = `${BASE_URL}/api/swap-activity`;
 
 const COASTAL_BACKDROP =
   "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1800&q=80";
@@ -424,7 +425,7 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setError(
-        err.message || "Could not connect to http://localhost:5000. Make sure server.js is running."
+        err.message || "Could not connect to the server. Please make sure the backend is running."
       );
     } finally {
       setLoading(false);
